@@ -6,6 +6,7 @@ import { dirname, join } from 'path';
 import { exec } from 'child_process';
 import { promisify } from 'util';
 import os from 'os';
+import http from 'http';
 import D2CharacterManager from './d2-character-manager.js';
 
 const execAsync = promisify(exec);
@@ -35,7 +36,7 @@ app.use((req, res, next) => {
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static('public'));
+app.use(express.static(join(__dirname, 'public')));
 
 // Favicon route
 app.get('/favicon.ico', (req, res) => {
@@ -111,7 +112,7 @@ app.post('/api/launch-game', async (req, res) => {
       }
       
       // Launch THOC via Cactus
-      const cactusPath = path || 'C:\\Users\\nugye\\Documents\\Cactus\\Cactus\\thoc_b8_1';
+      const cactusPath = path || process.env.CACTUS_GAME_PATH || 'C:\\Users\\nugye\\Documents\\Cactus\\Cactus\\thoc_b8_1';
       
       // Open the directory in explorer
       await execAsync(`explorer "${cactusPath}"`);
@@ -244,11 +245,13 @@ const gameState = {
   bannedIPs: new Set(),
 };
 
-// Start HTTP server
-const server = app.listen(PORT, () => {
-  console.log(`🎮 DiabloGrudge Server running on port ${PORT}`);
-  console.log(`🔑 Admin key: ${gameState.adminKey}`);
-});
+// HTTP server. Vercel invokes the exported app; listen only when running the process.
+const server = http.createServer(app);
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`DiabloGrudge Server running on port ${PORT}`);
+  });
+}
 
 // WebSocket server
 const wss = new WebSocketServer({ server });
@@ -322,6 +325,7 @@ function handleMessage(ws, playerId, msg, clientIP) {
 }
 
 function registerPlayer(ws, playerId, hero, ip) {
+  if (!hero || !hero.name) return;
   gameState.players.set(playerId, {
     id: playerId,
     ws,
@@ -569,3 +573,5 @@ app.get('/api/games', (req, res) => {
   const games = Array.from(gameState.games.values()).map(g => getPublicGameInfo(g.id));
   res.json({ games });
 });
+
+export default app;

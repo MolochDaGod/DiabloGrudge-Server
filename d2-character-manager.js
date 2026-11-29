@@ -26,15 +26,21 @@ const CLASS_ICONS = {
     Assassin: '🗡️'
 };
 
+function safeSegment(value, label) {
+    const safe = String(value || '').replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 64);
+    if (!safe) throw new Error(`Invalid ${label}`);
+    return safe;
+}
+
 class D2CharacterManager {
-    constructor(baseSavePath = join(__dirname, 'Saves')) {
+    constructor(baseSavePath = process.env.D2_SAVES_DIR || (process.env.VERCEL ? join('/tmp', 'diablogrudge-saves') : join(__dirname, 'Saves'))) {
         this.baseSavePath = baseSavePath;
-        this.cactusPath = 'C:\\Users\\nugye\\Documents\\Cactus\\Saves\\thoc_b8_1';
+        this.cactusPath = process.env.CACTUS_SAVE_PATH || 'C:\\Users\\nugye\\Documents\\Cactus\\Saves\\thoc_b8_1';
     }
 
     // Get user's save directory
     getUserSavePath(puterUserId) {
-        return join(this.baseSavePath, `puter_${puterUserId}`);
+        return join(this.baseSavePath, `puter_${safeSegment(puterUserId, 'user id')}`);
     }
 
     // Initialize user directory if it doesn't exist
@@ -68,10 +74,7 @@ class D2CharacterManager {
     // Create a new D2 character
     async createCharacter(puterUserId, characterName, className, isHardcore = false) {
         // Sanitize character name
-        const safeName = characterName.replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 15);
-        if (!safeName) {
-            throw new Error('Invalid character name');
-        }
+        const safeName = safeSegment(characterName, 'character name').substring(0, 15);
 
         if (!CLASSES.hasOwnProperty(className)) {
             throw new Error('Invalid character class');
@@ -159,14 +162,15 @@ class D2CharacterManager {
 
     // Delete a character
     async deleteCharacter(puterUserId, characterName) {
+        const safeName = safeSegment(characterName, 'character name').substring(0, 15);
         const userPath = this.getUserSavePath(puterUserId);
-        const savePath = join(userPath, `${characterName}.d2s`);
+        const savePath = join(userPath, `${safeName}.d2s`);
         
         await fs.unlink(savePath);
         
         // Update metadata
         const metadata = await this.listCharacters(puterUserId);
-        delete metadata[characterName];
+        delete metadata[safeName];
         
         const metadataPath = join(userPath, 'characters.json');
         await fs.writeFile(metadataPath, JSON.stringify(metadata, null, 2));
@@ -176,21 +180,22 @@ class D2CharacterManager {
 
     // Copy character to Cactus active saves
     async activateCharacter(puterUserId, characterName) {
+        const safeName = safeSegment(characterName, 'character name').substring(0, 15);
         const userPath = this.getUserSavePath(puterUserId);
-        const sourcePath = join(userPath, `${characterName}.d2s`);
+        const sourcePath = join(userPath, `${safeName}.d2s`);
         
         // Ensure Cactus directory exists
         await fs.mkdir(this.cactusPath, { recursive: true });
         
-        const destPath = join(this.cactusPath, `${characterName}.d2s`);
+        const destPath = join(this.cactusPath, `${safeName}.d2s`);
         
         // Copy file
         await fs.copyFile(sourcePath, destPath);
         
         // Update last played time
         const metadata = await this.listCharacters(puterUserId);
-        if (metadata[characterName]) {
-            metadata[characterName].lastPlayed = new Date().toISOString();
+        if (metadata[safeName]) {
+            metadata[safeName].lastPlayed = new Date().toISOString();
             const metadataPath = join(userPath, 'characters.json');
             await fs.writeFile(metadataPath, JSON.stringify(metadata, null, 2));
         }
@@ -200,9 +205,10 @@ class D2CharacterManager {
 
     // Sync character back from Cactus (after playing)
     async syncCharacterBack(puterUserId, characterName) {
+        const safeName = safeSegment(characterName, 'character name').substring(0, 15);
         const userPath = this.getUserSavePath(puterUserId);
-        const sourcePath = join(this.cactusPath, `${characterName}.d2s`);
-        const destPath = join(userPath, `${characterName}.d2s`);
+        const sourcePath = join(this.cactusPath, `${safeName}.d2s`);
+        const destPath = join(userPath, `${safeName}.d2s`);
         
         try {
             // Copy updated save back
@@ -210,8 +216,8 @@ class D2CharacterManager {
             
             // Update metadata
             const metadata = await this.listCharacters(puterUserId);
-            if (metadata[characterName]) {
-                metadata[characterName].lastPlayed = new Date().toISOString();
+            if (metadata[safeName]) {
+                metadata[safeName].lastPlayed = new Date().toISOString();
                 // Would parse level from save file here
                 const metadataPath = join(userPath, 'characters.json');
                 await fs.writeFile(metadataPath, JSON.stringify(metadata, null, 2));

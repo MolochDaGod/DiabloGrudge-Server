@@ -440,7 +440,7 @@
                 }
 
                 // Authenticate with backend
-                const API_BASE = 'https://diablo-grudge-server-1nx20awk2-grudgenexus.vercel.app';
+                const API_BASE = '';
                 const response = await fetch(`${API_BASE}/api/auth/puter`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -478,7 +478,7 @@
 
         // Load user's characters
         async function loadCharacters() {
-            const API_BASE = 'https://diablo-grudge-server-1nx20awk2-grudgenexus.vercel.app';
+            const API_BASE = '';
             try {
                 const response = await fetch(`${API_BASE}/api/characters/${currentUser.id}`);
                 const data = await response.json();
@@ -521,19 +521,19 @@
                 <div class="character-class">${char.class}</div>
                 <div class="character-level">Level ${char.level}${char.hardcore ? ' 💀' : ''}</div>
             `;
-            card.onclick = () => selectCharacter(name, char);
+            card.onclick = () => selectCharacter(name, char, card);
             return card;
         }
 
         // Select character
-        function selectCharacter(name, char) {
+        function selectCharacter(name, char, card) {
             selectedCharacter = { name, ...char };
             
             // Update UI
-            document.querySelectorAll('.character-card').forEach(card => {
-                card.classList.remove('selected');
+            document.querySelectorAll('.character-card').forEach(el => {
+                el.classList.remove('selected');
             });
-            event.currentTarget.classList.add('selected');
+            if (card) card.classList.add('selected');
             
             document.getElementById('playBtn').disabled = false;
         }
@@ -597,7 +597,7 @@
                 return;
             }
 
-            const API_BASE = 'https://diablo-grudge-server-1nx20awk2-grudgenexus.vercel.app';
+            const API_BASE = '';
             try {
                 const response = await fetch(`${API_BASE}/api/characters/create`, {
                     method: 'POST',
@@ -635,7 +635,7 @@
                 return;
             }
 
-            const API_BASE = 'https://diablo-grudge-server-1nx20awk2-grudgenexus.vercel.app';
+            const API_BASE = '';
             try {
                 const response = await fetch(`${API_BASE}/api/characters/${currentUser.id}/${name}`, {
                     method: 'DELETE'
@@ -664,7 +664,7 @@
                 return;
             }
 
-            const API_BASE = 'https://diablo-grudge-server-1nx20awk2-grudgenexus.vercel.app';
+            const API_BASE = '';
             try {
                 const response = await fetch(`${API_BASE}/api/launch-game`, {
                     method: 'POST',
