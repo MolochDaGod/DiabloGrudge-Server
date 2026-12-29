@@ -169,5 +169,5 @@ Write-Host "To find your IP:" -ForegroundColor Yellow
 $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {$_.InterfaceAlias -notlike "*Loopback*"} | Select-Object -First 1).IPAddress
 Write-Host "Local IP: $ip" -ForegroundColor Green
 Write-Host ""
-Write-Host "For online play, consider using ZeroTier or Hamachi VPN" -ForegroundColor Cyan
+Write-Host "For online play, use port forwarding or the studio network path (Cloudflare / Spawn)" -ForegroundColor Cyan
 Write-Host ""

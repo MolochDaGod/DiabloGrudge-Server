@@ -12,7 +12,7 @@ You are in charge of:
 2. **Server Deployment** - Vercel deployment and monitoring
 3. **Documentation** - Keeping guides up-to-date
 4. **Client Access** - Ensuring players can connect
-5. **Network Management** - ZeroTier setup and authorization
+5. **Network Management** - Cloudflare and Spawn networking
 6. **Troubleshooting** - Fixing issues as they arise
 
 ---
@@ -186,69 +186,9 @@ Large files already excluded in `.gitignore`:
 
 ---
 
-## 🔗 ZeroTier Network Management
+## 🔗 Networking
 
-### Creating Network (First Time)
-
-1. **Go to ZeroTier Central**
-   - URL: https://my.zerotier.com/
-   - Create account (free)
-   
-2. **Create Network**
-   - Click "Create A Network"
-   - Copy Network ID (16-digit code)
-   - Example: `1234567890abcdef`
-   
-3. **Configure Network**
-   - **Name:** DiabloGrudge D2 Network
-   - **Access Control:** Private
-   - **IPv4 Auto-Assign:** Enable
-   - **Managed Routes:** 10.147.0.0/16
-   - **IPv6:** Optional
-
-4. **Document Network ID**
-   - Add to `CLIENT-ACCESS-GUIDE.md`
-   - Add to `DEPLOYMENT-CHECKLIST.md`
-   - Share with clients
-
-### Authorizing Players
-
-When a player joins your network:
-
-1. **Player Actions**
-   - Installs ZeroTier
-   - Joins network with Network ID
-   - Contacts you for authorization
-
-2. **Your Actions**
-   - Go to https://my.zerotier.com/
-   - Click on your network
-   - Scroll to "Members" section
-   - Find new member (unauth enticated)
-   - Check authorization box
-   - Player is connected in 30 seconds!
-
-3. **Member Info**
-   - Name/description (edit to identify player)
-   - ZeroTier IP (what they use in D2)
-   - Physical IP
-   - Last seen
-   - Authorization status
-
-### Managing Members
-
-#### Good Practices
-- Name each member (e.g., "PlayerName-PC")
-- Document their ZeroTier IP
-- Note which player owns which device
-- Remove inactive members periodically
-
-#### Removing Problem Players
-1. Go to ZeroTier Central
-2. Find member in list
-3. Uncheck authorization
-4. Click delete (optional)
-5. Player is immediately disconnected
+ZeroTier is retired at Grudge Studio as of Dec 2026. Networking goes through Cloudflare and Spawn.
 
 ---
 
@@ -259,18 +199,13 @@ When a player joins your network:
 1. **Send Them:**
    - Web lobby URL
    - `CLIENT-ACCESS-GUIDE.md` document
-   - ZeroTier Network ID
    - Your contact info
 
 2. **Guide Them Through:**
    - Creating hero on web lobby
-   - Installing ZeroTier
-   - Joining network
 
-3. **Authorize Their Connection:**
-   - Check ZeroTier Central
-   - Authorize their device
-   - Confirm they can see ZeroTier IP
+3. **Confirm Access:**
+   - Confirm they can reach the web lobby
 
 4. **Test Connection:**
    - Have them connect to web lobby
@@ -279,7 +214,7 @@ When a player joins your network:
 
 5. **D2 Connection Test:**
    - You host D2 game via TCP/IP
-   - Share your ZeroTier IP
+   - Share your host IP
    - Player connects to test
    - Verify successful connection
 
@@ -298,15 +233,9 @@ https://[your-url].vercel.app
 📖 PLAYER GUIDE:
 [Attach or link to CLIENT-ACCESS-GUIDE.md]
 
-🔗 ZEROTIER NETWORK:
-Network ID: [Your Network ID]
-Download: https://www.zerotier.com/download/
-
 STEPS TO JOIN:
 1. Visit web lobby and create a hero
-2. Install ZeroTier and join network (ID above)
-3. Contact me to authorize your connection
-4. Launch D2 and connect via TCP/IP using ZeroTier IPs
+2. Launch D2 and connect via TCP/IP using the host IP
 
 Questions? Just ask in lobby chat or reply to this email!
 
@@ -323,9 +252,6 @@ See you in Sanctuary!
 ```powershell
 # Check Vercel deployment status
 # Go to: https://vercel.com/dashboard
-
-# Check ZeroTier network health
-# Go to: https://my.zerotier.com/
 
 # Review active players
 # Go to: https://[your-url].vercel.app/admin.html
@@ -352,11 +278,8 @@ git add .
 git commit -m "Update dependencies"
 git push
 
-# Review ZeroTier member list
-# Remove inactive members
-
 # Backup important data
-# Export ZeroTier network config
+# Store backups securely
 ```
 
 ### Monthly Tasks (30 minutes)
@@ -414,23 +337,19 @@ git push
 
 **Diagnosis:**
 ```powershell
-# Player checks ZeroTier connection
-ipconfig | Select-String "ZeroTier"
+# Player checks network connection
+ipconfig
 
 # Player tests ping to host
-ping [host-zerotier-ip]
+ping [host-ip]
 
-# Check ZeroTier Central
-# Verify both players authorized
 ```
 
 **Solutions:**
-1. Verify both players on ZeroTier network
-2. Check ZeroTier authorization status
-3. Verify Windows Firewall allows D2
-4. Check port 4000 not blocked
-5. Try reversing host/client roles
-6. Restart ZeroTier service
+1. Verify both players can reach the host IP
+2. Verify Windows Firewall allows D2
+3. Check port 4000 not blocked
+4. Try reversing host/client roles
 
 ---
 
@@ -495,12 +414,6 @@ ping [host-zerotier-ip]
 - [ ] Game rooms create/join
 - [ ] Admin panel accessible
 
-#### ZeroTier Network
-- [ ] All players authorized
-- [ ] No connection issues reported
-- [ ] Network traffic normal
-- [ ] Member list up-to-date
-
 #### Vercel Deployment
 - [ ] Latest deployment successful
 - [ ] No errors in function logs
@@ -531,11 +444,6 @@ ping [host-zerotier-ip]
 - **Discord:** https://vercel.com/discord
 - **Support:** https://vercel.com/support
 
-### ZeroTier Support
-- **Docs:** https://docs.zerotier.com/
-- **Forums:** https://discuss.zerotier.com/
-- **GitHub:** https://github.com/zerotier/ZeroTierOne
-
 ### Community Support
 - Ask players in lobby chat
 - Check GitHub issues
@@ -556,8 +464,7 @@ ping [host-zerotier-ip]
 1. **Monitor Vercel usage**
 2. **Optimize WebSocket messages**
 3. **Clean up old games/rooms**
-4. **Remove inactive ZeroTier members**
-5. **Keep dependencies updated**
+4. **Keep dependencies updated**
 
 ### Community Management
 1. **Be responsive to player issues**
@@ -609,7 +516,6 @@ vercel domains                      # Manage domains
 ### Network Commands
 ```powershell
 ipconfig                            # View network info
-ipconfig | Select-String "ZeroTier" # Find ZeroTier IP
 ping [ip]                           # Test connection
 netstat -an | Select-String "3000"  # Check port 3000
 Test-NetConnection -Port 4000       # Test D2 port
@@ -628,10 +534,6 @@ After deployment is complete, verify:
 - [ ] Production URL accessible
 - [ ] Admin key changed from default
 - [ ] Admin panel tested
-- [ ] ZeroTier network created
-- [ ] Network ID documented
-- [ ] Server joined ZeroTier network
-- [ ] Server authorized on network
 - [ ] Client guide updated with URLs
 - [ ] Test player onboarded successfully
 - [ ] D2 connection tested and working

@@ -83,39 +83,9 @@
 
 ---
 
-## 🌐 Step 5: Install ZeroTier (For D2 Connection)
+## 🌐 Step 5: Networking
 
-### What is ZeroTier?
-ZeroTier creates a virtual LAN so you can play D2 online without port forwarding. It's like everyone is on the same Wi-Fi!
-
-### Install ZeroTier:
-1. Download from: https://www.zerotier.com/download/
-2. Install ZeroTier One (it's free!)
-3. Restart your computer after installation
-
-### Join DiabloGrudge Network:
-1. Right-click ZeroTier icon in system tray (near clock)
-2. Click "Join Network..."
-3. Enter Network ID: **[ADMIN_WILL_PROVIDE]**
-4. Click "Join"
-
-### Get Authorized:
-1. Contact admin after joining
-2. Admin will authorize you in ZeroTier Central
-3. Wait 30 seconds for connection
-4. You're connected!
-
-### Find Your ZeroTier IP:
-**Windows:**
-```powershell
-ipconfig | Select-String "ZeroTier"
-```
-
-**Or manually:**
-1. Open Command Prompt or PowerShell
-2. Type: `ipconfig`
-3. Look for "ZeroTier One" adapter
-4. Note your IPv4 Address (looks like 10.147.x.x)
+ZeroTier is retired at Grudge Studio as of Dec 2026. Networking goes through Cloudflare and Spawn.
 
 ---
 
@@ -124,7 +94,6 @@ ipconfig | Select-String "ZeroTier"
 ### Requirements:
 - Diablo 2 installed on your PC
 - (Optional) Cactus launcher for mods
-- Your ZeroTier IP from Step 5
 
 ### Launching D2:
 
@@ -148,12 +117,12 @@ ipconfig | Select-String "ZeroTier"
 2. Create your game name
 3. Set difficulty and other options
 4. Click "Create"
-5. **Share your ZeroTier IP** with other players!
+5. **Share your host IP** with other players!
 
 ### Joining a Game:
 1. In D2, click "Join Game"
-2. Enter the host's **ZeroTier IP address** (not their regular IP!)
-   - Example: `10.147.17.1`
+2. Enter the host's IP address
+   - Use the IP the host shared with you
 3. Click "Join"
 4. You're in! Start playing!
 
@@ -198,24 +167,11 @@ Consider using:
 
 ---
 
-### Can't Connect to ZeroTier
-**Problem:** Network won't join or shows "Access Denied"
-
-**Solutions:**
-- Verify you entered correct Network ID
-- Contact admin to authorize your device
-- Wait 30-60 seconds after joining
-- Restart ZeroTier service
-- Check firewall isn't blocking ZeroTier
-
----
-
 ### Can't Join D2 Game
 **Problem:** Connection fails in D2 TCP/IP
 
 **Solutions:**
-- **Verify both players are on ZeroTier network**
-- Use **ZeroTier IP**, not regular IP
+- **Verify both players can reach the host IP**
 - Check Windows Firewall allows D2
 - Verify port 4000 is open
 - Try hosting instead of joining
@@ -231,7 +187,7 @@ Consider using:
 - Close bandwidth-heavy apps
 - Choose host with best connection
 - Consider wired connection instead of Wi-Fi
-- Check ZeroTier ping to host
+- Check ping to host
 
 ---
 
@@ -240,12 +196,8 @@ Consider using:
 ### Important Links:
 - **Web Lobby:** [YOUR_LOBBY_URL]
 - **Admin Panel:** [YOUR_LOBBY_URL]/admin.html (admins only)
-- **ZeroTier Download:** https://www.zerotier.com/download/
-- **ZeroTier Central:** https://my.zerotier.com/
 
 ### Network Info:
-- **ZeroTier Network ID:** [ADMIN_PROVIDES]
-- **Server ZeroTier IP:** [ADMIN_PROVIDES]
 - **D2 Port:** 4000 (TCP & UDP)
 
 ### Hero Classes:
@@ -278,7 +230,6 @@ Consider using:
    - Have fun!
 
 5. **Stay Connected**
-   - Keep ZeroTier running
    - Don't close lobby tab
    - Check for community announcements
 
@@ -312,9 +263,6 @@ Consider using:
 You're all set! Here's your checklist:
 - ✅ Access web lobby
 - ✅ Create hero
-- ✅ Install ZeroTier
-- ✅ Join DiabloGrudge network
-- ✅ Get authorized
 - ✅ Launch D2
 - ✅ Connect and PLAY!
 
