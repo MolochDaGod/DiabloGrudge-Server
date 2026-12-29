@@ -76,17 +76,12 @@ Players on same network can connect using this IP.
 ### Online Play (Internet)
 Choose one of these options:
 
-1. **ZeroTier (Recommended)**
-   - Download: https://www.zerotier.com/
-   - Creates virtual LAN over internet
-   - No port forwarding needed
-
-2. **Hamachi**
+1. **Hamachi**
    - Download: https://vpn.net/
    - Easy to set up
    - Free for up to 5 players
 
-3. **Port Forwarding**
+2. **Port Forwarding**
    - Forward port 4000 (TCP & UDP) on your router
    - Players connect using your public IP
    - Find public IP: https://api.ipify.org

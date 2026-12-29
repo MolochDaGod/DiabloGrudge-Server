@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DiabloGrudge ZeroTier Launcher</title>
+    <title>DiabloGrudge Launcher</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <style>
         * {
@@ -282,33 +282,10 @@
     </style>
 </head>
 <body>
-    <h1>⚔️ DiabloGrudge ZeroTier Launcher ⚔️</h1>
+    <h1>⚔️ DiabloGrudge Launcher ⚔️</h1>
     <div class="subtitle">Network-Ready Game Deployment System</div>
 
     <div class="container">
-        <!-- ZeroTier Network Status -->
-        <div class="panel">
-            <div class="panel-title">
-                <div class="status-indicator" id="ztStatus"></div>
-                ZeroTier Network Status
-            </div>
-            
-            <div id="networkInfo">
-                <div class="loading">🔄 Checking ZeroTier connection...</div>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">Network ID</span>
-                <span class="info-value">cf719fd5401e3d2c</span>
-                <button class="copy-btn" onclick="copyToClipboard('cf719fd5401e3d2c')">Copy</button>
-            </div>
-
-            <div class="alert info" style="margin-top: 20px;">
-                <strong>📡 Network Dashboard:</strong><br>
-                <a href="https://my.zerotier.com/" target="_blank" style="color: #d4af37;">my.zerotier.com</a>
-            </div>
-        </div>
-
         <!-- Available Games -->
         <div class="panel">
             <div class="panel-title">
@@ -345,7 +322,7 @@
                     <ol>
                         <li>Click "Launch THOC" above</li>
                         <li>In D2: Multiplayer → TCP/IP → Host Game</li>
-                        <li>Share your ZeroTier IP (shown above)</li>
+                        <li>Share your host IP with friends</li>
                         <li>Friends join using your IP</li>
                     </ol>
                 </div>
@@ -353,9 +330,6 @@
                 <div class="instructions">
                     <strong style="color: #d4af37;">👥 Join a Game:</strong>
                     <ol>
-                        <li>Install ZeroTier from <a href="https://www.zerotier.com/download/" target="_blank" style="color: #ffd700;">zerotier.com</a></li>
-                        <li>Join network: <strong>cf719fd5401e3d2c</strong></li>
-                        <li>Get authorized by host</li>
                         <li>Launch D2 → TCP/IP → Join → Enter host IP</li>
                     </ol>
                 </div>
@@ -370,87 +344,9 @@
     <script>
         // Configuration
         const config = {
-            zerotierNetworkId: 'cf719fd5401e3d2c',
             cactusPath: 'C:\\Users\\nugye\\Documents\\Cactus\\Cactus\\thoc_b8_1',
-            serverUrl: window.location.origin,
-            checkInterval: 5000
+            serverUrl: window.location.origin
         };
-
-        // Check ZeroTier status
-        async function checkZeroTierStatus() {
-            try {
-                const response = await fetch('/api/zerotier/status');
-                const data = await response.json();
-                
-                updateNetworkUI(data);
-            } catch (error) {
-                console.error('Failed to check ZeroTier:', error);
-                updateNetworkUI({ connected: false, error: error.message });
-            }
-        }
-
-        // Update Network UI
-        function updateNetworkUI(data) {
-            const statusIndicator = document.getElementById('ztStatus');
-            const networkInfo = document.getElementById('networkInfo');
-            const hostAlert = document.getElementById('hostAlert');
-            const shareIP = document.getElementById('shareIP');
-
-            if (data.connected && data.ip && !data.ip.startsWith('169.254')) {
-                // Fully connected
-                statusIndicator.className = 'status-indicator connected';
-                networkInfo.innerHTML = `
-                    <div class="info-row">
-                        <span class="info-label">Status</span>
-                        <span class="info-value success">✅ Connected</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Your IP</span>
-                        <span class="info-value success">${data.ip}</span>
-                        <button class="copy-btn" onclick="copyToClipboard('${data.ip}')">Copy</button>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Online Since</span>
-                        <span class="info-value">${data.uptime || 'Unknown'}</span>
-                    </div>
-                `;
-                
-                hostAlert.style.display = 'block';
-                shareIP.textContent = data.ip;
-            } else if (data.connected && data.ip && data.ip.startsWith('169.254')) {
-                // Not authorized
-                statusIndicator.className = 'status-indicator warning';
-                networkInfo.innerHTML = `
-                    <div class="info-row">
-                        <span class="info-label">Status</span>
-                        <span class="info-value" style="color: #ffa500;">⚠️ Not Authorized</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Current IP</span>
-                        <span class="info-value error">${data.ip}</span>
-                    </div>
-                    <div class="alert">
-                        <strong>⚠️ Authorization Required</strong><br>
-                        Go to <a href="https://my.zerotier.com/" target="_blank" style="color: #ffd700;">my.zerotier.com</a> and authorize this device.
-                    </div>
-                `;
-                hostAlert.style.display = 'none';
-            } else {
-                // Disconnected
-                statusIndicator.className = 'status-indicator';
-                networkInfo.innerHTML = `
-                    <div class="info-row">
-                        <span class="info-label">Status</span>
-                        <span class="info-value error">❌ Disconnected</span>
-                    </div>
-                    <div class="alert">
-                        <strong>❌ ZeroTier Not Connected</strong><br>
-                        ${data.error || 'Make sure ZeroTier is running and joined to the network.'}
-                    </div>
-                `;
-                hostAlert.style.display = 'none';
-            }
-        }
 
         // Copy to clipboard
         function copyToClipboard(text) {
@@ -528,8 +424,6 @@
         }
 
         // Initialize
-        checkZeroTierStatus();
-        setInterval(checkZeroTierStatus, config.checkInterval);
 
         // Add CSS animation
         const style = document.createElement('style');

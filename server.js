@@ -45,54 +45,6 @@ app.get('/favicon.ico', (req, res) => {
 
 // API Routes
 
-// ZeroTier status check
-app.get('/api/zerotier/status', async (req, res) => {
-  try {
-    if (os.platform() !== 'win32') {
-      return res.json({ connected: false, error: 'Only Windows supported' });
-    }
-
-    // Get ZeroTier IP from ipconfig
-    const { stdout } = await execAsync('ipconfig');
-    
-    // Find ZeroTier adapter
-    const lines = stdout.split('\n');
-    let inZeroTier = false;
-    let ztIP = null;
-    
-    for (const line of lines) {
-      if (line.includes('ZeroTier')) {
-        inZeroTier = true;
-      }
-      if (inZeroTier && line.includes('IPv4 Address')) {
-        const match = line.match(/([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})/);
-        if (match) {
-          ztIP = match[1];
-          break;
-        }
-      }
-    }
-
-    if (ztIP) {
-      res.json({
-        connected: true,
-        ip: ztIP,
-        uptime: 'Active'
-      });
-    } else {
-      res.json({
-        connected: false,
-        error: 'ZeroTier adapter not found or not connected'
-      });
-    }
-  } catch (error) {
-    res.json({
-      connected: false,
-      error: error.message
-    });
-  }
-});
-
 // Launch game endpoint
 app.post('/api/launch-game', async (req, res) => {
   try {

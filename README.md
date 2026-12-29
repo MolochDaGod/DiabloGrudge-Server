@@ -4,6 +4,8 @@
 
 A web-based multiplayer lobby and launcher for Diablo 2 with hero selection, game rooms, chat, and admin controls.
 
+ZeroTier is retired at Grudge Studio as of Dec 2026. Networking goes through Cloudflare and Spawn.
+
 **🔗 Repository:** https://github.com/MolochDaGod/DiabloGrudge-Server
 
 ## 🚀 Features

@@ -109,38 +109,9 @@ Create and share:
 - [ ] Quick Start Guide for clients
 - [ ] Hero creation tutorial
 - [ ] Game room instructions
-- [ ] ZeroTier setup guide
 - [ ] D2 connection instructions
 
-## 🔗 ZeroTier Network Setup
-
-### 1. Create Network
-- [ ] Go to https://my.zerotier.com/
-- [ ] Create account (free tier supports 25 devices)
-- [ ] Click "Create A Network"
-- [ ] Copy Network ID (16-digit code)
-- [ ] Set network name: "DiabloGrudge D2 Network"
-
-### 2. Configure Network Settings
-- [ ] Enable "Private" access (require authorization)
-- [ ] Set managed IP range (default: 10.147.x.x)
-- [ ] Enable IPv4 Auto-Assign
-- [ ] Save network settings
-
-### 3. Server Setup (Host Machine)
-- [ ] Install ZeroTier on host machine
-- [ ] Join network using Network ID
-- [ ] Authorize server in ZeroTier Central
-- [ ] Note server ZeroTier IP (e.g., 10.147.17.1)
-- [ ] Test connectivity: `ping [ZeroTier IP]`
-
-### 4. Client Instructions
-Create document with:
-- [ ] ZeroTier download link
-- [ ] Network ID to join
-- [ ] Authorization process
-- [ ] How to find their ZeroTier IP
-- [ ] Server ZeroTier IP for D2 connection
+> ZeroTier is retired at Grudge Studio as of Dec 2026. Networking goes through Cloudflare and Spawn.
 
 ## 📋 Verification Testing
 
@@ -179,7 +150,7 @@ Create document with:
 ### D2 Connectivity Tests
 - [ ] Launch D2 via Cactus
 - [ ] Host TCP/IP game
-- [ ] Second player joins via ZeroTier IP
+- [ ] Second player joins via the host IP
 - [ ] Verify game connection successful
 - [ ] Test actual gameplay
 - [ ] Verify multiple players can connect
@@ -240,11 +211,10 @@ Create document with:
 **Problem:** Players can't connect via TCP/IP
 
 **Solutions:**
-1. Verify both players on same ZeroTier network
-2. Check ZeroTier IPs: `ipconfig | Select-String "ZeroTier"`
-3. Verify port 4000 not blocked
-4. Test direct connection without ZeroTier first
-5. Check Windows Firewall settings
+1. Verify both players can reach the host IP
+2. Verify port 4000 not blocked
+3. Test a direct connection first
+4. Check Windows Firewall settings
 
 ### Performance Issues
 **Problem:** Lag or disconnections
@@ -272,11 +242,6 @@ Create document with:
 - **Dashboard:** https://vercel.com/dashboard
 - **Project:** DiabloGrudge-Server
 
-### ZeroTier Network
-- **Network ID:** [To be filled after creation]
-- **Dashboard:** https://my.zerotier.com/
-- **Server IP:** [To be filled after joining]
-
 ### Admin Credentials
 - **Admin Key:** [SECURE - Store in password manager]
 - **Default Key:** `grudge-admin-2026` (CHANGE IMMEDIATELY)
@@ -286,7 +251,6 @@ Create document with:
 **Deployment Completed By:** _________________  
 **Date:** _________________  
 **Production URL:** _________________  
-**ZeroTier Network ID:** _________________  
 **Admin Key Set:** ☐ Yes ☐ No  
 **All Tests Passed:** ☐ Yes ☐ No  
 
@@ -298,7 +262,7 @@ Create document with:
 
 1. **Announce to Community**
    - Share lobby URL
-   - Post ZeroTier instructions
+   - Post connection instructions
    - Schedule first game night
 
 2. **Gather Feedback**

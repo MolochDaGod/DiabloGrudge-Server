@@ -91,7 +91,6 @@ Find public IP:
 
 ### Option C: VPN (Easiest for Online)
 Use one of these free VPN services:
-- **ZeroTier** (Recommended) - https://www.zerotier.com/
 - **Hamachi** - https://vpn.net/
 - **Radmin VPN** - https://www.radmin-vpn.com/
 
